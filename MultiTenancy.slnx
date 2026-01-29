@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MultiTenancy.Api/MultiTenancy.Api.csproj" />
+    <Project Path="src/MultiTenancy.Core/MultiTenancy.Core.csproj" />
+    <Project Path="src/MultiTenancy.Migration/MultiTenancy.Migration.csproj" />
+    <Project Path="src/MultiTenancy.Tests/MultiTenancy.Tests.csproj" />
+  </Folder>
+</Solution>

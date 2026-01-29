@@ -1,0 +1,29 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.vs/
+.vscode/
+*.DotSettings.user
+
+## IDE
+.idea/
+*.swp
+*~
+
+## OS
+.DS_Store
+Thumbs.db
+
+## Environment
+.env
+*.local
+
+## Docker
+pgdata/
+
+## OMC state
+.omc/ralplan-state.json
+.omc/ultrawork-state.json
