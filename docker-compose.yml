@@ -1,0 +1,44 @@
+version: "3.8"
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: mt-postgres
+    environment:
+      POSTGRES_DB: bizform
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres_admin_password
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infra/sql/init-security.sql:/docker-entrypoint-initdb.d/01-security.sql
+      - ./infra/sql/init-dev-tenants.sql:/docker-entrypoint-initdb.d/02-tenants.sql
+      # NOTE: golden_master_pg.sql is NOT mounted here.
+      # Docker initdb runs as postgres superuser with public search_path,
+      # which would create tables in the public schema instead of tenant schemas.
+      # golden_master_pg.sql is kept as reference documentation only.
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  pgbouncer:
+    image: edoburu/pgbouncer:1.23.1
+    container_name: mt-pgbouncer
+    environment:
+      DATABASE_URL: postgres://postgres:postgres_admin_password@postgres:5432/bizform
+      POOL_MODE: session
+      MAX_CLIENT_CONN: 500
+      DEFAULT_POOL_SIZE: 100
+      SERVER_IDLE_TIMEOUT: 300
+      SERVER_RESET_QUERY: DISCARD ALL
+    ports:
+      - "6432:5432"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  pgdata:
