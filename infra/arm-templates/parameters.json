@@ -1,0 +1,39 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "serverName": {
+      "value": "mt-postgres-shared-prod"
+    },
+    "administratorLogin": {
+      "value": "pgadmin"
+    },
+    "administratorPassword": {
+      "value": "CHANGE_ME_SECURE_PASSWORD_123!"
+    },
+    "location": {
+      "value": "eastus"
+    },
+    "postgresqlVersion": {
+      "value": "16"
+    },
+    "storageSizeGB": {
+      "value": 128
+    },
+    "backupRetentionDays": {
+      "value": 35
+    },
+    "keyVaultName": {
+      "value": "mt-keyvault-prod"
+    },
+    "keyVaultKeyName": {
+      "value": "postgres-cmk-key"
+    },
+    "keyVaultResourceGroup": {
+      "value": "mt-security-rg"
+    },
+    "managedIdentityName": {
+      "value": "mt-postgres-identity"
+    }
+  }
+}
